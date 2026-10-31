@@ -496,6 +496,7 @@ fn last_index(line: &BeamLine) -> usize {
 /// are pruned to the top-`BEAM` by [`line_adjusted`] with deterministic ties
 /// (newest-move center distance, then move index, then parent order via a
 /// stable sort).
+#[allow(dead_code)]
 pub fn solve(opener: usize, line: &RedLine) -> Solved {
     solve_with(opener, line, BEAM, BRANCH)
 }
@@ -615,6 +616,7 @@ fn push(pv: &[Move], mv: Move) -> Vec<Move> {
 
 /// Solve every (opener, line) pair in parallel threads; results keep input
 /// order, so determinism is unaffected.
+#[allow(dead_code)]
 pub fn solve_all(lines: &[&RedLine], openers: &[usize]) -> Vec<Solved> {
     solve_all_with(lines, openers, BEAM, BRANCH)
 }
@@ -637,11 +639,14 @@ pub fn solve_all_with(lines: &[&RedLine], openers: &[usize], beam: usize, branch
 }
 
 // ---------------------------------------------------------------------------
-// Runtime lookup (dose). Inert until the solved table is baked.
+// Runtime lookup (dose). Inert until the solved table is baked: KILL-0
+// verified nothing, so `BAKED` is empty and every function below is
+// intentionally dormant (dead-code silence is scoped to this section only).
 // ---------------------------------------------------------------------------
 
 /// One baked table entry: opener id + Blue's own-slot moves (own action 2
 /// first) while the paired Red line stays on script.
+#[allow(dead_code)]
 #[derive(Clone, Copy, Debug)]
 pub struct TableEntry {
     pub line: &'static str,
@@ -652,9 +657,11 @@ pub struct TableEntry {
 
 /// The baked dose table. Empty at kill-0 (nothing solved-and-reviewed yet);
 /// the dose commit fills it from `probe_mirror_oracle` output.
+#[allow(dead_code)]
 pub static BAKED: LazyLock<Vec<TableEntry>> = LazyLock::new(Vec::new);
 
 /// Our own (Blue) slots as history indices: totals 0,3,4,7,8,…
+#[allow(dead_code)]
 fn own_slots(total: usize) -> Vec<usize> {
     let mut slots = vec![0usize];
     let mut t = 3usize;
@@ -669,6 +676,7 @@ fn own_slots(total: usize) -> Vec<usize> {
 }
 
 /// Red's slots as history indices: totals 1,2,5,6,…
+#[allow(dead_code)]
 fn red_slots(total: usize) -> Vec<usize> {
     let mut slots = Vec::new();
     let mut t = 1usize;
@@ -682,6 +690,7 @@ fn red_slots(total: usize) -> Vec<usize> {
     slots
 }
 
+#[allow(dead_code)]
 fn entry_line(entry: &TableEntry) -> Option<&'static RedLine> {
     RED_LINES.iter().find(|l| l.name == entry.line)
 }
@@ -691,6 +700,7 @@ fn entry_line(entry: &TableEntry) -> Option<&'static RedLine> {
 /// entry's plan prefix, return the next table move (if legal). Any Red
 /// deviation kills the entry for the rest of the game (history never
 /// un-deviates).
+#[allow(dead_code)]
 pub fn blue_counter(position: &Position, history: &[Move]) -> Option<Move> {
     let total = position.actions_played() as usize;
     if history.len() != total || position.to_move() != Player::Blue || total == 0 {

@@ -74,7 +74,8 @@ fn baseline() {
         let r30 = pos.area(meridian_engine::Player::Red).to_f64();
         // Final scores for provenance.
         let mut full = meridian_engine::Game::new();
-        let mut final_scores = (0.0f64, 0.0f64);
+        let final_scores;
+
         for &id in &ids {
             let mv = meridian_engine::Move::from_index(id).expect("recorded id decodes");
             full.play(mv).expect("recorded move legal");
