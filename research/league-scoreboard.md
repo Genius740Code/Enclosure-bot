@@ -181,3 +181,20 @@ WASM 310831 bytes, sha256 16eb15d70e32c822b175ea4de80d58f4d3eaf640068f0aaa549344
 from master 244e4ef (stack POP+TIE). Exports verified, site_check 12/12 (ship-prep).
 Rated evals queued (pairs=2, both colors): vs GB 0bfd634b, vs VladNet c47e2280,
 vs AngelBot-WASM a2d70517 (12 games, ~8h). Tag v8 on validation.
+
+## 2026-10-31 — v9 MIRROR-ORACLE kill-0 — KILLED (1/9 vs 8/9 bar)
+
+Dose: MESH_B_ORACLE (offline-solved Blue table vs recorded Red lines, 0 ms
+runtime). Kill-0 (roadmap): beam-64 vs recorded Red line, 9 site-forced
+openers, Blue @30 ≥35.0 in ≥8/9. Harness validated byte-exact against the
+five recorded mirrors (blue@30 24.0/26.5/28.9/27.4/29.0 vs red 37.2).
+Result: **1/9** at spec'd beam-64 (only opener 1976 A10-C7, 38.2); width
+sweep 128→6/9, 256→6/9, pooled ceiling 7/9 — bar unreachable at any width.
+Robustness rows: vladnet13 1/9, gb13 1/9. Red on script in all beam-64 lines.
+Files: `retaliator/src/mirror_oracle.rs` (frozen-copies solver + inert
+`blue_counter`), `examples/probe_mirror_oracle.rs`, logs
+`retaliator/gate-logs/mirror-oracle-k0-*.log`, evidence `scratch/games/`
+(5 mirrors). Report: `research/lane-mirror-oracle-k0.md`. Branch
+`lane-v9-mirror-oracle`. search.rs/lib.rs untouched (inert by construction).
+Survivor insight: wider beams solve the script by CUTTING it (red@30 down to
+19.0) — a destroy-priced Blue-vs-mirror dose is unmeasured territory.
