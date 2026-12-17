@@ -19,7 +19,9 @@ Harness (NEW files only; `search.rs`/`lib.rs` untouched):
   knobs for the robustness sweep.
 - `retaliator/gate-logs/mirror-oracle-k0-*.log` — canonical logs (all reruns
   byte-identical modulo the wall-clock line).
-- `scratch/games/` — the five recorded mirror game JSONs (evidence base).
+- `scratch/games/` — the five recorded mirror game JSONs (evidence base),
+  plus the wider v7/v8-era corpus used to survey the 9 site-forced openers
+  (second commit, `cae45d6`).
 
 Run: `cd retaliator && cargo run --release --example probe_mirror_oracle`
 (~55 s, 2 cores; deterministic — identical output on rerun).
