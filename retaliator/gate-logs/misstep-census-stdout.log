@@ -1,0 +1,11 @@
+    Finished `release` profile [optimized] target(s) in 0.08s
+     Running `target/release/examples/misstep_census /home/genius74o/game`
+== FRESH-CUT-MISS + SWING-EXPOSED census (v8 picks, fixed 4096 budget) ==
+games replayed: 58 (skipped/unparsed: 0, replay died early: 0)
+corpus us=Blue: starts 713 | applicable 7 (1.0% of starts) | MISS 3 (42.9% of applicable) | miss_flip 2 (dose_cut 2) | cf_flip 0/1 doc 0/0 | swing2 0 swing4 0 | off 0/161 | drift_nonapp 0 regress_rerank 0 | dose_flip 2 (onto cut 2) | SWING starts 0 avoided 0 flips 0/0
+corpus us=Red : starts 690 | applicable 10 (1.4% of starts) | MISS 0 (0.0% of applicable) | miss_flip 0 (dose_cut 0) | cf_flip 0/0 doc 0/0 | swing2 0 swing4 0 | off 0/138 | drift_nonapp 0 regress_rerank 0 | dose_flip 0 (onto cut 0) | SWING starts 0 avoided 0 flips 0/0
+rival  us=Blue: starts 186 | applicable 29 (15.6% of starts) | MISS 5 (17.2% of applicable) | miss_flip 2 (dose_cut 2) | cf_flip 0/3 doc 0/1 | swing2 0 swing4 0 | off 0/42 | drift_nonapp 0 regress_rerank 0 | dose_flip 2 (onto cut 2) | SWING starts 11 avoided 0 flips 0/0
+rival  us=Red : starts 180 | applicable 32 (17.8% of starts) | MISS 4 (12.5% of applicable) | miss_flip 2 (dose_cut 2) | cf_flip 0/3 doc 0/1 | swing2 0 swing4 0 | off 0/36 | drift_nonapp 0 regress_rerank 0 | dose_flip 2 (onto cut 2) | SWING starts 10 avoided 0 flips 0/0
+corpus TOTAL: starts 1403 applicable 17 miss 3 | miss_flip 2 miss_dose_cut 2 | cf_flip 0/1 doc 0/0 | swing4 0 | off 0/299 | dose_flip 2 onto_cut 2 | SWING starts 0 avoided 0 flips 0/0
+rival  TOTAL: starts 366 applicable 61 miss 9 | miss_flip 4 miss_dose_cut 4 | cf_flip 0/6 doc 0/2 | swing4 0 | off 0/78 | dose_flip 4 onto_cut 4 | SWING starts 21 avoided 0 flips 0/0
+log: retaliator/gate-logs/misstep-census.log (12 instances)

@@ -190,3 +190,16 @@ Game JSONs filed on lane-v8-autopsy (12073d2). Mirrors v7's rival profile
 (v7 also winless vs these three) — v8's mirror gains do NOT transfer.
 Verdict: v8 NOT shippable on validation. Ship path now requires a rival-beating
 layer (K-CLASS/VladNet, Angel-circle, PROT-BLOCK/Blue). v7 stays rated.
+
+## 2026-12-17 — v9 MISSTEP lane — FRESH-CUT + SWING-EXPOSED — KILL at kill-0 (no dose)
+Census (58 games: 46 local corpus + 12 v8 validation rival JSONs; fixed 4096
+budget; OFF-identity 0/377): FRESH-CUT-MISS (cut improvised enemy closes within
+1 turn, c-autopsy #6a) frequency 15.4% of applicable (78) PASSES >=10%, but the
+counterfactual fix flips **0/12** instances (0 outcome flips of 7 cf-complete +
+doctrine ceiling 0/2; measurable windows all negative for the cut, worst −24.9
+area, `v8_d8dbb0e5` a99) — the misses are correct refusals. SWING-EXPOSED
+(big rival swing within 4 our-actions): 21/366 rival starts (5.7% < 10%) and
+**0/21** avoidable by any of v8's own top-8 alternatives (0/576 cf lines) — not
+a pick-level mistake. Verdict: KILL, no dose, no gates. Add FRESH-CUT to the
+do-not-hunt list. Report: research/v9-misstep-census.md; logs:
+retaliator/gate-logs/misstep-census{,-stdout}.log. Branch lane-v9-misstep.
